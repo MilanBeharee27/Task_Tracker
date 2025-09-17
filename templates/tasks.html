@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Your Tasks</h2>
+<ul>
+    {% for task in tasks %}
+    <li>
+        {{ task.title }} - 
+        {% if task.completed %}
+            ✅ Completed
+        {% else %}
+            ❌ Not done
+            <form method="POST" action="/complete_task/{{ task.id }}" style="display:inline;">
+                <button type="submit">Mark as Done</button>
+            </form>
+        {% endif %}
+    </li>
+    {% endfor %}
+</ul>
+
+<h3>Add Task</h3>
+<form method="POST" action="/add_task">
+    <input type="text" name="title" placeholder="Task title" required>
+    <input type="date" name="deadline">
+    <input type="text" name="tags" placeholder="Tags">
+    <button type="submit">Add Task</button>
+</form>
+{% endblock %}
